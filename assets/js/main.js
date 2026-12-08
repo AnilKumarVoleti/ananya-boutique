@@ -21,7 +21,7 @@
     { n: 'Blush sequin lehenga',          t: 'Lehenga', c: 'gowns',   i: 'blush-sequin-lehenga.jpg' },
     { n: 'Navy gold-trim gown',           t: 'Gown',    c: 'gowns',   i: 'navy-floor-gown.jpg' },
     { n: 'Black satin bell-sleeve gown',  t: 'Gown',    c: 'gowns',   i: 'black-satin-gown.jpg' },
-    { n: 'Lavender embellished lehenga',  t: 'Lehenga', c: 'gowns',   i: 'lavender-lehenga.jpg' },
+    { n: 'Lavender embellished frock',  t: 'Lehenga', c: 'gowns',   i: 'lavender-lehenga.jpg' },
     { n: 'Green floral maxi gown',        t: 'Gown',    c: 'gowns',   i: 'green-floral-maxi.jpg' },
     { n: 'Indigo ikat print kurta',       t: 'Kurta',   c: 'gowns',   i: 'indigo-ikat-kurta.jpg' },
     { n: 'Navy floral straight kurta',    t: 'Kurta',   c: 'gowns',   i: 'navy-floral-kurta.jpg' },
