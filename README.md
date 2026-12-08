@@ -1,69 +1,89 @@
-# Ananya Boutique & Jewellery Studio — website
+# Ananya — Boutique & Jewellery Studio
 
-Single-page site for **Ananya Boutique & Jewellery Studio**, Pragathi Nagar, Hyderabad.
-Plain HTML/CSS/JS. No build step, no framework, no tracking, no cookies.
+One-page site for **Ananya Boutique & Jewellery Studio**, Shop No 3, Indraprastham
+Apartments, ALEAP Circle, Pragathi Nagar, Hyderabad 500090.
+Plain HTML, CSS and JavaScript. No build step, no framework, no trackers, no cookies.
+
+**Live:** https://anilkumarvoleti.github.io/ananya-boutique/
+**First version:** https://anilkumarvoleti.github.io/ananya-boutique/v1/
 
 ## Files
 
-    index.html              the whole page
+    index.html              the page
     assets/css/style.css    all styling
-    assets/js/main.js       preloader, petal animation, filters, lightbox, WhatsApp links
-    img/                    product photos (resized for web, max 1200px, ~60-200 KB each)
+    assets/js/main.js       lookbook data, rail engine, petals, filters, lightbox, WhatsApp
+    img/                    16 product shots + 3 category images + logo + share card
+    VERSIONS.md             what v1 and v2 are, how to revert, how to take it down
+    v1/                     the first published version (kept for comparison)
 
-Open `index.html` in a browser, or serve the folder:
+Open `index.html` directly, or serve it:
 
     cd ~/Desktop/ananya-boutique
-    python3 -m http.server 8123
-    # http://127.0.0.1:8123
+    python3 -m http.server 8123     # http://127.0.0.1:8123
 
-## What moves
+## Design
 
-- Preloader: the gold drop draws itself, then the page fades in.
-- Hero: hand-drawn-style flower petals fall and sway (canvas, ~30 petals, gold dust),
-  silk light streaks drift along curved paths, headline letters rise one by one,
-  a soft gold glow follows the cursor, and the hero parallaxes as you scroll.
-- Sections fade and lift in as they enter the viewport.
-- Collection cards lift, the photo zooms, the hair-accessory blossom slowly rotates.
-- Gallery: click any piece for a full-size view, arrow keys to move, Esc to close.
+- **Brand mark**: the gold emblem lifted from the business card, keyed off the black
+  background into a transparent PNG (`img/logo.png`), reused in the opening screen,
+  the nav, the hero and the footer.
+- **Type**: Marcellus (display), Italianno (the "wear ananya" script), Jost (text).
+- **Palette**: warm near-black, antique gold, ivory — the four values live at the top
+  of `style.css`.
 
-Everything respects the OS "reduce motion" setting: the petals and transitions switch off.
+## Photography
+
+Every product photo was moved onto **one consistent studio backdrop**:
+
+1. the subject was cut out with macOS Vision (`VNGenerateForegroundInstanceMaskRequest`),
+2. the alpha was tightened to drop the wall shadow that left a grey halo,
+3. the subject was composited on a shared warm-black gradient with a soft contact
+   shadow, at a uniform 3:4 crop (820 x 1093).
+
+So the pieces finally look like one catalogue instead of nine different rooms.
+The three category images in "What we make" are licensed stock (Pexels / Unsplash,
+free for commercial use) because the studio has no hair-accessory or saree photos yet.
+
+## The lookbook
+
+A single horizontal stream that never ends: the track holds the pieces twice, and the
+scroll wraps by exactly one set width, so the last piece is followed by the first with
+no visible seam. It drifts on its own (~22 px/s), pauses on hover, and can be dragged,
+nudged with the arrows, or filtered. Tapping a piece opens the full view.
+
+Products are data, at the top of `main.js`:
+
+    { n: 'Wine satin puff-sleeve gown', t: 'Gown', c: 'gowns', i: 'wine-satin-gown.jpg' }
+
+`n` name, `t` the small type label, `c` the filter (gowns / kids / blouses), `i` the file.
+Add a piece by dropping the photo in `img/` and adding one line.
 
 ## WhatsApp
 
-Every WhatsApp button opens `wa.me/917386049779` (+91 73860 49779) with a message
-already typed. The generic message is defined once in `assets/js/main.js`:
+Every button opens `wa.me/917386049779` (+91 73860 49779) with the message already
+typed. The generic message is one constant in `main.js`:
 
-    const GENERIC = 'Hi Ananya Boutique! I found your website ...';
+    const GENERIC = 'Hi Ananya! I found your website ...';
 
-Gallery items send a smarter message that names the piece, e.g.
-"I like the 'Blush drape gown' from your website. Is it available, and can it be
-made to my measurements?" — that is the `paint()` function in the lightbox code.
+The three category cards and each piece in the lookbook send a more specific message
+(`data-wa-msg` on the card, and the lightbox builds one from the product name), so a
+reply can be answered without asking "which one?". To change the number, edit
+`WA_NUMBER` at the top of `main.js`.
 
-To change the number, edit `WA_NUMBER` at the top of `main.js`.
+## Editing
 
-## Editing content
-
-- **Photos**: drop a replacement into `img/`, keep the same filename, or add a new
-  `<figure class="tile" data-cat="gowns|kids|blouses" data-title="..." data-img="img/...">`
-  block inside `#grid`. `data-cat` controls which filter button shows it.
+- **Swap a photo**: same filename in `img/`, nothing else to change.
 - **Text**: plain text in `index.html`.
-- **Colours**: the four variables at the top of `style.css` (`--gold`, `--ink`, `--bg`, `--rose`).
-
-## Hair accessories
-
-The folder provided had no hair-accessory photographs, so that card uses a hand-built
-gold line illustration (an SVG inside `index.html`) instead of a photo. To swap in real
-photos later, replace that `<svg class="art art--hair">…</svg>` with an `<img>` and the
-card will crop it the same way as the other two.
+- **Colours / type**: the custom properties at the top of `style.css`.
+- **New piece**: one line in the `ITEMS` array in `main.js`.
 
 ## Publishing
 
-Static host, drag the folder and drop:
+The site is a plain folder, so any static host works:
 
-- Netlify: <https://app.netlify.com/drop>
-- Vercel: `npx vercel deploy --prod` inside this folder
-- GitHub Pages: push the folder, Settings → Pages → branch `main` → `/root`
+    # GitHub Pages (what is live now)
+    git add -A && git commit -m "update" && git push
 
-The Google Maps embed and Google Fonts load from Google; everything else is local.
-If the site must work with no internet at all, download the two font families into
-`assets/fonts/` and replace the `<link>` in `index.html` with local `@font-face` rules.
+    # Netlify: drag the folder onto https://app.netlify.com/drop
+    # Vercel:  npx vercel deploy --prod
+
+Google Fonts and the Google Maps embed load from Google; everything else is local.
