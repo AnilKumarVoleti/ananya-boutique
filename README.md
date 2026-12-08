@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no trackers, no coo
     index.html              the page
     assets/css/style.css    all styling
     assets/js/main.js       lookbook data, rail engine, petals, filters, lightbox, WhatsApp
-    img/                    16 product shots + 3 category images + logo + share card
+    img/                    11 product shots + 3 category images + logo + share card
     VERSIONS.md             what v1 and v2 are, how to revert, how to take it down
     v1/                     the first published version (kept for comparison)
 
@@ -54,7 +54,7 @@ Products are data, at the top of `main.js`:
 
     { n: 'Wine satin puff-sleeve gown', t: 'Gown', c: 'gowns', i: 'wine-satin-gown.jpg' }
 
-`n` name, `t` the small type label, `c` the filter (gowns / kids / blouses), `i` the file.
+`n` name, `t` the small type label, `c` group (gowns / kids / blouses), `i` the file.
 Add a piece by dropping the photo in `img/` and adding one line.
 
 ## WhatsApp

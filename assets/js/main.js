@@ -23,15 +23,10 @@
     { n: 'Black satin bell-sleeve gown',  t: 'Gown',    c: 'gowns',   i: 'black-satin-gown.jpg' },
     { n: 'Lavender embellished lehenga',  t: 'Lehenga', c: 'gowns',   i: 'lavender-lehenga.jpg' },
     { n: 'Green floral maxi gown',        t: 'Gown',    c: 'gowns',   i: 'green-floral-maxi.jpg' },
-    { n: 'Red balloon-sleeve dress',      t: 'Dress',   c: 'gowns',   i: 'red-balloon-sleeve-dress.jpg' },
     { n: 'Indigo ikat print kurta',       t: 'Kurta',   c: 'gowns',   i: 'indigo-ikat-kurta.jpg' },
     { n: 'Navy floral straight kurta',    t: 'Kurta',   c: 'gowns',   i: 'navy-floral-kurta.jpg' },
-    { n: 'Marigold brocade blouse',       t: 'Blouse',  c: 'blouses', i: 'marigold-brocade-blouse.jpg' },
     { n: 'Ivory organza blouse',          t: 'Blouse',  c: 'blouses', i: 'ivory-organza-blouse.jpg' },
-    { n: 'Dusty rose embroidered frock',  t: 'Frock',   c: 'kids',    i: 'dusty-rose-frock.jpg' },
-    { n: 'Maroon peplum lehenga set',     t: 'Lehenga', c: 'kids',    i: 'maroon-lehenga-set.jpg' },
-    { n: 'Red sequin tiered frock',       t: 'Frock',   c: 'kids',    i: 'red-sequin-frock.jpg' },
-    { n: 'Purple floral party frock',     t: 'Frock',   c: 'kids',    i: 'purple-party-frock.jpg' }
+    { n: 'Red sequin tiered frock',       t: 'Frock',   c: 'kids',    i: 'red-sequin-frock.jpg' }
   ];
 
   /* ── opening screen ─────────────────────────────────── */
