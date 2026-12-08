@@ -320,12 +320,9 @@
   /* ── misc ───────────────────────────────────────────── */
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
-  $$('img[loading="lazy"]').forEach(img => {
-    if (img.complete) return;
-    img.style.opacity = '0';
-    img.addEventListener('load', () => {
-      img.style.transition = 'opacity .7s ease';
-      img.style.opacity = '1';
-    }, { once: true });
-  });
+  // nothing here may hide an image waiting for a load event: a missed event
+  // leaves a permanently blank tile. Fades belong in CSS, not in JS.
+  const unhide = () => $$('img').forEach(i => { if (i.style.opacity === '0') i.style.opacity = '1'; });
+  window.addEventListener('load', () => setTimeout(unhide, 400));
+  setTimeout(unhide, 2500);
 })();
