@@ -4,8 +4,8 @@ One-page site for **Ananya Boutique & Jewellery Studio**, Shop No 3, Indraprasth
 Apartments, ALEAP Circle, Pragathi Nagar, Hyderabad 500090.
 Plain HTML, CSS and JavaScript. No build step, no framework, no trackers, no cookies.
 
-**Live:** https://anilkumarvoleti.github.io/ananya-boutique/
-**First version:** https://anilkumarvoleti.github.io/ananya-boutique/v1/
+**Live:** https://wearananya.com/
+**First version:** https://wearananya.com/v1/
 
 ## Files
 
